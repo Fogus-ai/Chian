@@ -1,0 +1,62 @@
+body {
+    background-color: #f3f4f6;
+    font-family: 'Noto Sans SC', 'Noto Sans Thai', sans-serif;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+.a4-paper {
+    width: 210mm;
+    min-height: 297mm;
+    background: white;
+    margin: 20px auto;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    display: flex;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Input Styling */
+input, textarea, select {
+    background: transparent;
+    border: none;
+    width: 100%;
+    font-family: inherit;
+    outline: none;
+    resize: none;
+}
+
+input::placeholder, textarea::placeholder {
+    color: rgba(156, 163, 175, 0.6);
+    font-style: italic;
+}
+
+input:focus, textarea:focus {
+    background-color: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.5);
+}
+
+/* Dark column inputs */
+.sidebar input, .sidebar textarea {
+    color: white;
+}
+.sidebar input::placeholder, .sidebar textarea::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+
+/* White column inputs */
+.main-content input:focus, .main-content textarea:focus {
+        background-color: rgba(0,0,0,0.05);
+}
+
+/* Print Specific Styles */
+@media print {
+    body { margin: 0; background: white; }
+    .a4-paper { margin: 0; box-shadow: none; width: 100%; height: auto; }
+    .no-print { display: none !important; }
+    input::placeholder, textarea::placeholder { color: transparent; }
+    
+    /* Hide scrollbars in print */
+    textarea { overflow: hidden; }
+}
